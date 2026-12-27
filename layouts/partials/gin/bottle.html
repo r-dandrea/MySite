@@ -1,13 +1,13 @@
-{{- /* Drawn bottle, used when a gin has no photo. Three outlines alternate. */ -}}
+{{- /* Stands in for a gin without a photo: a plain glass bottle with its initial. Three outlines alternate. */ -}}
 {{- $shapes := slice
     (dict "w" 84  "h" 200 "body" "M33 22h18v34c0 10 27 14 27 34v98q0 10-10 10H16q-10 0-10-10V90c0-20 27-24 27-34z" "neck" 33 "label" 112)
     (dict "w" 108 "h" 172 "body" "M43 22h22v26c0 8 37 10 37 30v82q0 10-10 10H16q-10 0-10-10V78c0-20 37-22 37-30z" "neck" 43 "label" 92)
     (dict "w" 72  "h" 220 "body" "M26 22h20v58c0 8 20 10 20 24v104q0 10-10 10H16q-10 0-10-10V104c0-14 20-16 20-24z" "neck" 26 "label" 128)
 -}}
 {{- $s := index $shapes (mod .index 3) }}
-<svg viewBox="0 0 {{ $s.w }} {{ $s.h }}" aria-hidden="true" style="aspect-ratio: {{ $s.w }} / {{ $s.h }}; height: {{ mul 100.0 (div $s.h 220.0) }}%">
-    <rect class="cap" x="{{ sub $s.neck 2 }}" y="1" width="{{ sub (add $s.w 4) (mul 2 $s.neck) }}" height="21" rx="2"/>
+<svg viewBox="0 0 {{ $s.w }} {{ $s.h }}" width="{{ $s.w }}" height="{{ $s.h }}" aria-hidden="true" style="--scale: {{ div $s.h 220.0 }}">
+    <rect class="cap" x="{{ sub $s.neck 1 }}" y="1" width="{{ sub (add $s.w 2) (mul 2 $s.neck) }}" height="21" rx="1.5"/>
     <path class="glass" d="{{ $s.body }}"/>
-    <rect class="label" x="6" y="{{ $s.label }}" width="{{ sub $s.w 12 }}" height="54"/>
-    <text x="{{ div $s.w 2.0 }}" y="{{ add $s.label 39 }}" text-anchor="middle">{{ substr .gin.name 0 1 | upper }}</text>
+    <rect class="label" x="14" y="{{ $s.label }}" width="{{ sub $s.w 28 }}" height="54"/>
+    <text x="{{ div $s.w 2.0 }}" y="{{ add $s.label 36 }}" text-anchor="middle">{{ substr .gin.name 0 1 | upper }}</text>
 </svg>

@@ -1,0 +1,46 @@
+{{- /* Finds the photo of a gin: a file next to index.md, or an https address downloaded while the site is built.
+       Returns a dict, or false when a bottle should be drawn instead. */ -}}
+{{- $gin := .gin -}}
+{{- $photo := false -}}
+{{- $remote := false -}}
+{{- with $gin.image -}}
+    {{- if hasPrefix . "http" -}}
+        {{- $remote = true -}}
+        {{- /* A photo that went missing online must never stop the site from being published. */ -}}
+        {{- with try (resources.GetRemote .) -}}
+            {{- with .Err -}}
+                {{- warnf "gin: the photo of %q could not be downloaded: %s" $gin.name (truncate 160 (string .)) -}}
+            {{- else with .Value -}}
+                {{- if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") -}}
+                    {{- $photo = . -}}
+                {{- else -}}
+                    {{- warnf "gin: %s is not a photo (%s)" $gin.image .MediaType.Type -}}
+                {{- end -}}
+            {{- else -}}
+                {{- warnf "gin: the photo of %q is no longer at %s" $gin.name $gin.image -}}
+            {{- end -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $photo = $.page.Resources.Get . -}}
+        {{- if not $photo -}}
+            {{- errorf "gin: photo %q for %q not found in content/page/gin/" . $gin.name -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- $result := false -}}
+{{- if $photo -}}
+    {{- /* AutoOrient: phone photos store their rotation in EXIF */ -}}
+    {{- with try (($photo | images.Filter images.AutoOrient).Fit "1200x1200 webp q88") -}}
+        {{- with .Err -}}
+            {{- warnf "gin: the photo of %q could not be read: %s" $gin.name (truncate 160 (string .)) -}}
+        {{- else with .Value -}}
+            {{- /* Slim bottles stand taller than squat ones of the same volume. Downloaded photos have margins: leave them. */ -}}
+            {{- $scale := 1.0 -}}
+            {{- if not $remote -}}
+                {{- $scale = math.Pow (div 0.3 (div (float .Width) .Height)) 0.36 | math.Min 1 | math.Max 0.66 -}}
+            {{- end -}}
+            {{- $result = dict "image" . "scale" $scale "blend" (or $remote (eq $photo.MediaType.SubType "jpeg")) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}
