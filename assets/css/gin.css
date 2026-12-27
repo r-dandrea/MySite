@@ -1,120 +1,112 @@
-/* Only loaded by /gin. Colours and spacing come from the Stack theme variables. */
-.template-gin {
-    --gin-glass: #7fa39a;
-    --gin-plank: #7a5c42;
-    --gin-plank-edge: #5f4631;
-    --gin-paper: #fbfaf6;
+{{- /* Only loaded by /gin. Run through Hugo so the font files resolve. */ -}}
+{{- $ext := "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" -}}
+@font-face { font-family: "Abril Fatface"; font-display: swap; src: url("{{ (resources.Get "fonts/gin/abril-fatface-latin-400-normal.woff2").RelPermalink }}") format("woff2"); }
+@font-face { font-family: "Abril Fatface"; font-display: swap; src: url("{{ (resources.Get "fonts/gin/abril-fatface-latin-ext-400-normal.woff2").RelPermalink }}") format("woff2"); unicode-range: {{ $ext }}; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("{{ (resources.Get "fonts/gin/hanken-grotesk-latin-wght-normal.woff2").RelPermalink }}") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("{{ (resources.Get "fonts/gin/hanken-grotesk-latin-ext-wght-normal.woff2").RelPermalink }}") format("woff2"); unicode-range: {{ $ext }}; }
+
+:root {
+    color-scheme: light;
+    --juniper: #1b2350;
+    --tonic: #e4f0ee;
+    --tone: #d3d9dc;
 }
 
-[data-scheme="dark"] .template-gin {
-    --gin-plank: #8c6c50;
-    --gin-plank-edge: #644a35;
+/* One flat colour per part of the world. Shared by the tiles and the filter buttons. */
+.tone-isles { --tone: #a8bfea; }
+.tone-italy { --tone: #f3cb74; }
+.tone-iberia { --tone: #f6aba1; }
+.tone-europe { --tone: #7dbcc4; }
+.tone-pacific { --tone: #b6dfca; }
+.tone-americas { --tone: #d8e287; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+    min-height: 100vh;
+    background: var(--juniper);
+    color: var(--juniper);
+    font: 400 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif;
 }
 
-.gin-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-}
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-.gin-title {
-    margin: 0;
-    font-size: 3.2rem;
-    line-height: 1.2;
-    color: var(--card-text-color-main);
-}
-
-.gin-count,
-.gin-empty {
-    margin: 0;
-    font-size: 1.6rem;
-    color: var(--body-text-color);
-}
-
-.gin-intro {
-    flex-basis: 100%;
-    max-width: 65ch;
-    font-size: 1.6rem;
-    line-height: 1.7;
-    color: var(--card-text-color-main);
-}
-
-/* No column gap, so the plank runs unbroken under every bottle in a row. */
-.gin-shelf {
+/* Tiles touch; the page colour shows through as a hairline between them. */
+.wall {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: 4rem 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: 2px;
 }
+
+.title {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem 1.75rem;
+    color: var(--tonic);
+}
+
+@media (min-width: 36rem) {
+    .title { grid-column: span 2; padding: 2.5rem; }
+}
+
+h1, h2 { font-family: "Abril Fatface", Georgia, serif; font-weight: 400; text-wrap: balance; }
+h1 { font-size: 22cqi; line-height: 0.9; letter-spacing: -0.015em; }
+
+.total { margin: 1.5rem 0 1.25rem; font-size: 1.25rem; }
+
+.regions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+
+.regions button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid var(--tone);
+    border-radius: 0;
+    background: transparent;
+    color: var(--tone);
+    font: 600 1rem/1 "Hanken Grotesk", system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.regions button:first-child { --tone: var(--tonic); }
+.regions button span { margin-left: 0.35em; font-weight: 400; font-variant-numeric: tabular-nums; }
+.regions button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.regions button[aria-pressed="true"] { background: var(--tone); color: var(--juniper); }
+
+.home { margin-top: auto; }
 
 .gin {
     display: flex;
     flex-direction: column;
+    padding: 2rem 1.75rem 1.75rem;
+    background: var(--tone);
 }
 
-.gin-bottle {
+.bottle {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    height: 26rem;
-    padding: 0 1.5rem;
-    border-bottom: 10px solid var(--gin-plank);
-    box-shadow: 0 3px 0 var(--gin-plank-edge);
+    height: 19rem;
+    margin-bottom: 1.75rem;
 }
 
-.gin-bottle img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 24rem;
-    border-radius: 4px 4px 0 0;
-}
+.bottle img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 
-.gin-bottle svg {
-    display: block;
-    overflow: visible;
-}
+/* JPEGs have no transparency: multiply lets their white background disappear into the tile. */
+.bottle img.opaque { mix-blend-mode: multiply; }
 
-.gin-cap { fill: var(--gin-plank-edge); }
-.gin-glass { fill: var(--gin-glass); fill-opacity: 0.35; stroke: var(--gin-glass); stroke-width: 2; }
-.gin-liquid { fill: var(--gin-glass); fill-opacity: 0.75; }
-.gin-label { fill: var(--gin-paper); }
-.gin-initial { fill: #2f2a25; font: 700 28px var(--base-font-family); }
+.bottle svg { width: auto; overflow: visible; }
+.bottle .cap, .bottle .label { fill: var(--juniper); }
+.bottle .glass { fill: #fff; fill-opacity: 0.5; stroke: var(--juniper); stroke-width: 2.5; }
+.bottle text { fill: var(--tone); font: 400 34px "Abril Fatface", Georgia, serif; }
 
-.gin.is-finished .gin-bottle img { filter: grayscale(1); opacity: 0.55; }
+h2 { font-size: 1.95rem; line-height: 1.05; margin-bottom: 0.9rem; overflow-wrap: break-word; }
 
-.gin-details {
-    padding: 2rem 1.5rem 0;
-    font-size: 1.5rem;
-    line-height: 1.6;
-    color: var(--card-text-color-main);
-}
+dl div { display: grid; grid-template-columns: 5.75rem 1fr; }
+dd { font-weight: 600; }
 
-.gin-details p { margin: 0; }
-
-.gin-name {
-    margin: 0;
-    font-size: 2rem;
-    line-height: 1.3;
-}
-
-.gin-origin { color: var(--body-text-color); }
-
-.gin-facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.6rem;
-    margin: 0.4rem 0 0;
-    padding: 0;
-    list-style: none;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-.gin-details .gin-notes,
-.gin-details .gin-serve { margin-top: 1rem; }
+.gin p { margin-top: 0.75rem; }
+.more { margin-top: auto; padding-top: 1.1rem; font-weight: 600; }

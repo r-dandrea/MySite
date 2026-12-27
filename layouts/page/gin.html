@@ -1,31 +1,64 @@
-{{ define "head" }}
+{{- /* Standalone page: it deliberately does not use the Stack theme's frame. */ -}}
+{{- $gins := .Params.gins | default slice -}}
+
+{{- /* Part of the world, its colour in gin.css, and its countries. */ -}}
+{{- $regions := slice
+    (dict "name" "Britain & Ireland" "tone" "isles" "countries" (slice "United Kingdom" "England" "Scotland" "Wales" "Northern Ireland" "Ireland"))
+    (dict "name" "Italy" "tone" "italy" "countries" (slice "Italy"))
+    (dict "name" "Spain & Portugal" "tone" "iberia" "countries" (slice "Spain" "Portugal"))
+    (dict "name" "Rest of Europe" "tone" "europe" "countries" (slice "Albania" "Austria" "Belgium" "Croatia" "Denmark" "Estonia" "Finland" "France" "Germany" "Greece" "Iceland" "Netherlands" "Norway" "Poland" "Slovenia" "Sweden" "Switzerland"))
+    (dict "name" "Asia & Pacific" "tone" "pacific" "countries" (slice "Australia" "China" "India" "Indonesia" "Japan" "New Zealand" "Philippines" "Singapore" "South Korea" "Sri Lanka" "Taiwan" "Thailand" "Vietnam"))
+    (dict "name" "Americas" "tone" "americas" "countries" (slice "Argentina" "Brazil" "Canada" "Colombia" "Guatemala" "Mexico" "Peru" "United States"))
+-}}
+{{- $regionOf := dict -}}
+{{- range $region := $regions -}}
+    {{- range $region.countries -}}{{- $regionOf = merge $regionOf (dict . $region) -}}{{- end -}}
+{{- end -}}
+{{- $tiles := slice -}}
+{{- range $gins -}}
+    {{- $country := index (last 1 (split (.origin | default "") ", ")) 0 -}}
+    {{- $region := index $regionOf $country | default (dict "name" "" "tone" "other") -}}
+    {{- $tiles = $tiles | append (dict "gin" . "region" $region.name "tone" $region.tone) -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    {{- with resources.Get "css/gin.css" | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ .RelPermalink }}">
-    {{- end }}
-{{ end }}
+    <meta name="description" content="{{ .Description }}">
+    <title>{{ .Title }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="shortcut icon" href="{{ .Site.Params.favicon | relURL }}">
+    {{- $css := resources.Get "css/gin.css" | resources.ExecuteAsTemplate "css/gin.css" . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+    <main class="wall">
+        <header class="title">
+            <h1>{{ .Title }}</h1>
+            {{- with len $gins }}
+            <p class="total" data-total>{{ . }} {{ cond (eq . 1) "gin" "gins" }}</p>
+            {{- else }}
+            <p class="total">No bottles yet.</p>
+            {{- end }}
+            {{- if $gins }}
+            <div class="regions" role="group" aria-label="Filter by origin" hidden>
+                <button type="button" data-region="" aria-pressed="true">All</button>
+                {{- range $region := $regions }}
+                {{- with len (where $tiles "region" $region.name) }}
+                <button type="button" data-region="{{ $region.name }}" class="tone-{{ $region.tone }}" aria-pressed="false">{{ $region.name }} <span>{{ . }}</span></button>
+                {{- end }}
+                {{- end }}
+            </div>
+            {{- end }}
+            <a class="home" href="{{ .Site.Home.RelPermalink }}">Back to {{ .Site.Title }}</a>
+        </header>
 
-{{ define "body-class" }}template-gin{{ end }}
-
-{{ define "main" }}
-    {{- $gins := .Params.gins | default slice -}}
-    {{- $finished := len (where $gins "finished" true) -}}
-
-    <header class="gin-header">
-        <h2 class="gin-title">{{ .Title }}</h2>
-        {{- with len $gins }}
-        <p class="gin-count">
-            {{- . }} {{ cond (eq . 1) "bottle" "bottles" }}{{ with $finished }}, {{ . }} finished{{ end -}}
-        </p>
-        {{- end }}
-        {{- with .Content }}<div class="gin-intro">{{ . }}</div>{{ end }}
-    </header>
-
-    {{ if $gins }}
-    <ul class="gin-shelf">
-        {{- range $i, $gin := $gins }}
-        <li class="gin{{ if $gin.finished }} is-finished{{ end }}">
-            <div class="gin-bottle">
+        {{- range $i, $tile := $tiles }}
+        {{- $gin := $tile.gin }}
+        <article class="gin tone-{{ $tile.tone }}" data-region="{{ $tile.region }}">
+            <div class="bottle">
                 {{- $photo := false -}}
                 {{- with $gin.image -}}
                     {{- $photo = $.Resources.Get . -}}
@@ -33,42 +66,45 @@
                         {{- errorf "gin: photo %q for %q not found in content/page/gin/" . $gin.name -}}
                     {{- end -}}
                 {{- end -}}
-                {{- if $photo }}
+                {{- with $photo }}
                     {{- /* AutoOrient: phone photos store their rotation in EXIF */ -}}
-                    {{- $photo = $photo | images.Filter images.AutoOrient -}}
-                    {{- $photo = $photo.Fit "600x720 webp q82" }}
-                <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="Bottle of {{ $gin.name }}" loading="lazy">
+                    {{- $sized := (. | images.Filter images.AutoOrient).Fit "1000x1000 webp q88" }}
+                <img src="{{ $sized.RelPermalink }}" width="{{ $sized.Width }}" height="{{ $sized.Height }}" alt="Bottle of {{ $gin.name }}"{{ if eq .MediaType.SubType "jpeg" }} class="opaque"{{ end }}{{ if gt $i 3 }} loading="lazy"{{ end }}>
                 {{- else }}
-                    {{- partial "gin/bottle.html" (dict "gin" $gin "index" $i) }}
+                {{- partial "gin/bottle.html" (dict "gin" $gin "index" $i) }}
                 {{- end }}
             </div>
-            <div class="gin-details">
-                <h3 class="gin-name">{{ $gin.name }}</h3>
-                {{- if or $gin.distillery $gin.origin }}
-                <p class="gin-origin">
-                    {{- $gin.distillery }}{{ if and $gin.distillery $gin.origin }}, {{ end }}{{ $gin.origin -}}
-                </p>
-                {{- end }}
-                {{- if or $gin.abv $gin.rating $gin.finished }}
-                <ul class="gin-facts">
-                    {{- with $gin.abv }}<li>{{ . }}% vol</li>{{ end }}
-                    {{- with $gin.rating }}<li>{{ . }}/5</li>{{ end }}
-                    {{- if $gin.finished }}<li>Finished</li>{{ end }}
-                </ul>
-                {{- end }}
-                {{- with $gin.notes }}
-                <p class="gin-notes">{{ . | markdownify }}</p>
-                {{- end }}
-                {{- with $gin.serve }}
-                <p class="gin-serve"><strong>Serve with</strong> {{ . | markdownify }}</p>
-                {{- end }}
-            </div>
-        </li>
+            <h2>{{ $gin.name }}</h2>
+            <dl>
+                {{- with $gin.origin }}<div><dt>Origin</dt><dd>{{ . }}</dd></div>{{ end }}
+                {{- with $gin.type }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ end }}
+                {{- with $gin.distillery }}<div><dt>Distillery</dt><dd>{{ . }}</dd></div>{{ end }}
+                {{- with $gin.abv }}<div><dt>Strength</dt><dd>{{ . }}% vol</dd></div>{{ end }}
+            </dl>
+            {{- with $gin.notes }}<p>{{ . | markdownify }}</p>{{ end }}
+            {{- with $gin.link }}
+            <a class="more" href="{{ . }}" target="_blank" rel="noopener">More about {{ $gin.name }}</a>
+            {{- end }}
+        </article>
         {{- end }}
-    </ul>
-    {{ else }}
-    <p class="gin-empty">The shelf is empty. The first bottle goes in <code>content/page/gin/index.md</code>.</p>
-    {{ end }}
+    </main>
 
-    {{ partialCached "footer/footer" . }}
-{{ end }}
+    {{- if $gins }}
+    <script>
+        const regions = document.querySelector('.regions');
+        const total = document.querySelector('[data-total]');
+        const gins = [...document.querySelectorAll('.gin')];
+        regions.hidden = false;
+        regions.addEventListener('click', (event) => {
+            const button = event.target.closest('button');
+            if (!button) return;
+            for (const other of regions.children) other.setAttribute('aria-pressed', other === button);
+            const wanted = button.dataset.region;
+            for (const gin of gins) gin.hidden = Boolean(wanted) && gin.dataset.region !== wanted;
+            const shown = gins.filter((gin) => !gin.hidden).length;
+            total.textContent = `${shown} ${shown === 1 ? 'gin' : 'gins'}`;
+        });
+    </script>
+    {{- end }}
+</body>
+</html>
