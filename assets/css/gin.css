@@ -1,0 +1,120 @@
+/* Only loaded by /gin. Colours and spacing come from the Stack theme variables. */
+.template-gin {
+    --gin-glass: #7fa39a;
+    --gin-plank: #7a5c42;
+    --gin-plank-edge: #5f4631;
+    --gin-paper: #fbfaf6;
+}
+
+[data-scheme="dark"] .template-gin {
+    --gin-plank: #8c6c50;
+    --gin-plank-edge: #644a35;
+}
+
+.gin-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+}
+
+.gin-title {
+    margin: 0;
+    font-size: 3.2rem;
+    line-height: 1.2;
+    color: var(--card-text-color-main);
+}
+
+.gin-count,
+.gin-empty {
+    margin: 0;
+    font-size: 1.6rem;
+    color: var(--body-text-color);
+}
+
+.gin-intro {
+    flex-basis: 100%;
+    max-width: 65ch;
+    font-size: 1.6rem;
+    line-height: 1.7;
+    color: var(--card-text-color-main);
+}
+
+/* No column gap, so the plank runs unbroken under every bottle in a row. */
+.gin-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 4rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gin {
+    display: flex;
+    flex-direction: column;
+}
+
+.gin-bottle {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 26rem;
+    padding: 0 1.5rem;
+    border-bottom: 10px solid var(--gin-plank);
+    box-shadow: 0 3px 0 var(--gin-plank-edge);
+}
+
+.gin-bottle img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 24rem;
+    border-radius: 4px 4px 0 0;
+}
+
+.gin-bottle svg {
+    display: block;
+    overflow: visible;
+}
+
+.gin-cap { fill: var(--gin-plank-edge); }
+.gin-glass { fill: var(--gin-glass); fill-opacity: 0.35; stroke: var(--gin-glass); stroke-width: 2; }
+.gin-liquid { fill: var(--gin-glass); fill-opacity: 0.75; }
+.gin-label { fill: var(--gin-paper); }
+.gin-initial { fill: #2f2a25; font: 700 28px var(--base-font-family); }
+
+.gin.is-finished .gin-bottle img { filter: grayscale(1); opacity: 0.55; }
+
+.gin-details {
+    padding: 2rem 1.5rem 0;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--card-text-color-main);
+}
+
+.gin-details p { margin: 0; }
+
+.gin-name {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.3;
+}
+
+.gin-origin { color: var(--body-text-color); }
+
+.gin-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.6rem;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.gin-details .gin-notes,
+.gin-details .gin-serve { margin-top: 1rem; }

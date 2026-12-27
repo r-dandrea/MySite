@@ -1,0 +1,74 @@
+{{ define "head" }}
+    <meta name="robots" content="noindex, nofollow">
+    {{- with resources.Get "css/gin.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- end }}
+{{ end }}
+
+{{ define "body-class" }}template-gin{{ end }}
+
+{{ define "main" }}
+    {{- $gins := .Params.gins | default slice -}}
+    {{- $finished := len (where $gins "finished" true) -}}
+
+    <header class="gin-header">
+        <h2 class="gin-title">{{ .Title }}</h2>
+        {{- with len $gins }}
+        <p class="gin-count">
+            {{- . }} {{ cond (eq . 1) "bottle" "bottles" }}{{ with $finished }}, {{ . }} finished{{ end -}}
+        </p>
+        {{- end }}
+        {{- with .Content }}<div class="gin-intro">{{ . }}</div>{{ end }}
+    </header>
+
+    {{ if $gins }}
+    <ul class="gin-shelf">
+        {{- range $i, $gin := $gins }}
+        <li class="gin{{ if $gin.finished }} is-finished{{ end }}">
+            <div class="gin-bottle">
+                {{- $photo := false -}}
+                {{- with $gin.image -}}
+                    {{- $photo = $.Resources.Get . -}}
+                    {{- if not $photo -}}
+                        {{- errorf "gin: photo %q for %q not found in content/page/gin/" . $gin.name -}}
+                    {{- end -}}
+                {{- end -}}
+                {{- if $photo }}
+                    {{- /* AutoOrient: phone photos store their rotation in EXIF */ -}}
+                    {{- $photo = $photo | images.Filter images.AutoOrient -}}
+                    {{- $photo = $photo.Fit "600x720 webp q82" }}
+                <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="Bottle of {{ $gin.name }}" loading="lazy">
+                {{- else }}
+                    {{- partial "gin/bottle.html" (dict "gin" $gin "index" $i) }}
+                {{- end }}
+            </div>
+            <div class="gin-details">
+                <h3 class="gin-name">{{ $gin.name }}</h3>
+                {{- if or $gin.distillery $gin.origin }}
+                <p class="gin-origin">
+                    {{- $gin.distillery }}{{ if and $gin.distillery $gin.origin }}, {{ end }}{{ $gin.origin -}}
+                </p>
+                {{- end }}
+                {{- if or $gin.abv $gin.rating $gin.finished }}
+                <ul class="gin-facts">
+                    {{- with $gin.abv }}<li>{{ . }}% vol</li>{{ end }}
+                    {{- with $gin.rating }}<li>{{ . }}/5</li>{{ end }}
+                    {{- if $gin.finished }}<li>Finished</li>{{ end }}
+                </ul>
+                {{- end }}
+                {{- with $gin.notes }}
+                <p class="gin-notes">{{ . | markdownify }}</p>
+                {{- end }}
+                {{- with $gin.serve }}
+                <p class="gin-serve"><strong>Serve with</strong> {{ . | markdownify }}</p>
+                {{- end }}
+            </div>
+        </li>
+        {{- end }}
+    </ul>
+    {{ else }}
+    <p class="gin-empty">The shelf is empty. The first bottle goes in <code>content/page/gin/index.md</code>.</p>
+    {{ end }}
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}

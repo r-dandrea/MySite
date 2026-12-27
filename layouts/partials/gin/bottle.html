@@ -1,0 +1,19 @@
+{{- /* Drawn bottle, used when a gin has no photo. Three outlines alternate along the shelf. */ -}}
+{{- $shapes := slice
+    (dict "w" 84  "h" 200 "body" "M33 22h18v34c0 10 27 14 27 34v98q0 10-10 10H16q-10 0-10-10V90c0-20 27-24 27-34z" "neck" 33 "gin" 84 "label" 112)
+    (dict "w" 108 "h" 172 "body" "M43 22h22v26c0 8 37 10 37 30v82q0 10-10 10H16q-10 0-10-10V78c0-20 37-22 37-30z" "neck" 43 "gin" 74 "label" 96)
+    (dict "w" 72  "h" 220 "body" "M26 22h20v58c0 8 20 10 20 24v104q0 10-10 10H16q-10 0-10-10V104c0-14 20-16 20-24z" "neck" 26 "gin" 100 "label" 128)
+-}}
+{{- $s := index $shapes (mod .index 3) -}}
+{{- $id := printf "gin-clip-%d" .index -}}
+{{- $neckWidth := sub $s.w (mul 2 $s.neck) -}}
+<svg viewBox="0 0 {{ $s.w }} {{ $s.h }}" width="{{ $s.w }}" height="{{ $s.h }}" aria-hidden="true"{{ with .gin.color }} style="--gin-glass: {{ . | safeCSS }}"{{ end }}>
+    <clipPath id="{{ $id }}"><path d="{{ $s.body }}"/></clipPath>
+    <rect class="gin-cap" x="{{ sub $s.neck 2 }}" y="2" width="{{ add $neckWidth 4 }}" height="20" rx="3"/>
+    <path class="gin-glass" d="{{ $s.body }}"/>
+    {{- if not .gin.finished }}
+    <rect class="gin-liquid" x="0" y="{{ $s.gin }}" width="{{ $s.w }}" height="{{ $s.h }}" clip-path="url(#{{ $id }})"/>
+    {{- end }}
+    <rect class="gin-label" x="14" y="{{ $s.label }}" width="{{ sub $s.w 28 }}" height="52" rx="2"/>
+    <text class="gin-initial" x="{{ div $s.w 2.0 }}" y="{{ add $s.label 35 }}" text-anchor="middle">{{ substr .gin.name 0 1 | upper }}</text>
+</svg>
