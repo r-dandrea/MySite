@@ -72,7 +72,7 @@
     <main class="wall">
         {{- range $i, $tile := $tiles }}
         {{- $gin := $tile.gin }}
-        <article class="gin" data-region="{{ $tile.region }}" data-name="{{ $gin.name }}" data-terms="{{ delimit (slice $gin.origin $gin.type $tile.region) "|" }}" data-search="{{ delimit (slice $gin.name $gin.distillery $gin.origin $gin.type $tile.region) " " }}">
+        <article class="gin" data-region="{{ $tile.region }}" data-name="{{ $gin.name }}" data-terms="{{ delimit (slice $gin.origin $gin.type $tile.region) "|" }}" data-search="{{ delimit (slice $gin.name $gin.distillery $gin.origin $gin.type $tile.region $gin.notes) " " }}">
             <div class="bottle">
                 <div class="stand">
                     {{- with partial "gin/photo.html" (dict "page" $ "gin" $gin) }}

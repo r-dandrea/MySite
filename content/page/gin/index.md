@@ -65,14 +65,14 @@ gins:
     type: "Distilled"
     abv: 41
     link: https://ginboccadasse.com/il-gin/
-    image: https://ginboccadasse.com/wp-content/uploads/2024/09/gin-boccadasse-per-shop-online.png
+    image: boccadasse.png
   - name: "Falster Gin Pure Pot Still"
     distillery: "Falster Destilleri"
     origin: "Falster, Denmark"
     type: "London Dry"
     abv: 42
     link: https://falsterdestilleri.dk/vare/falster-gin/
-    image: https://bottlehero.dk/cdn/shop/products/falster-gin-50-cl-648299.jpg?v=1691575229&width=1200
+    image: falster.png
   - name: "Xibal Gin"
     distillery: "Licores de Guatemala"
     origin: "Guatemala"
@@ -101,21 +101,28 @@ gins:
     abv: 43
     link: https://saigonbaigur.com/
     image: saigon-baigur.png
-  - name: "Amalfi Lemon Gin"
+  - name: "Furore Gin con Limone"
+    distillery: "Maurizio Russo"
+    origin: "Cava de' Tirreni, Italy"
+    type: "Distilled"
+    abv: 40
+    link: https://www.mauriziorusso.it/prodotto/furore-gin-lunico-gin-con-limoni-costa-damalfi-igp/
+    image: furore.png
+    notes: "Made with Amalfi Coast PGI lemons."
   - name: "ADAMUS Organic Dry Gin"
     distillery: "Destilaria Levira"
     origin: "Bairrada, Portugal"
     type: "Contemporary"
     abv: 44.4
     link: https://www.adamusgin.com/
-    image: https://1001vinhos.com/cdn/shop/files/GIN_ADAMUS_800x800-removebg-preview.png?v=1693245401
+    image: adamus.png
   - name: "Drumshanbo Gunpowder Irish Gin Bruno Vanzan Special Edition"
     distillery: "The Shed Distillery"
     origin: "Drumshanbo, Ireland"
     type: "Contemporary"
     abv: 43
     link: https://www.thesheddistillery.com/our-creations/drumshanbo-gunpowder-irish-gin-italian-fig-laurel-edition/
-    image: https://wineonline.ie/cdn/shop/files/fig.jpg?v=1743769277
+    image: drumshanbo-fig-laurel.png
   - name: "Santa Ana Gin"
     distillery: "Santa Ana"
     origin: "Philippines"
@@ -157,7 +164,7 @@ gins:
     type: "Contemporary"
     abv: 42.5
     link: https://www.holywatergin.com/en/prodotto/gin/
-    image: https://www.holywatergin.com/wp-content/uploads/2025/09/hwg_bott.jpg
+    image: holywatergin.png
   - name: "Whitley Neill Rhubarb & Ginger Gin"
     distillery: "The Sovereign Distillery"
     origin: "England"
@@ -178,21 +185,21 @@ gins:
     type: "Distilled"
     abv: 47.3
     link: https://www.diageo.com/en/our-brands/gin/tanqueray
-    image: https://www.thebottleclub.com/cdn/shop/files/tanqueray-10-gin-70-cl-gin-1168861462.jpg?v=1747918507
+    image: tanqueray-ten.png
   - name: "Tarantola Gin"
     distillery: "Amaro Salento"
     origin: "Salento, Italy"
     type: "Contemporary"
     abv: 41.5
     link: https://www.amarosalento.it/tarantola-gin-sapore-pizzicato/
-    image: https://labevanda.it/wp-content/uploads/2026/12/gin-tarantola-sfondo-bianco.webp
+    image: tarantola.png
   - name: "BOCA Handcrafted Blue Gin"
     distillery: "Boca Spirits"
     origin: "Piedmont, Italy"
     type: "Contemporary"
     abv: 40
     link: https://bocaspirits.com/collections/i-nostri-prodotti/products/boca-confezione-normale
-    image: https://bocaspirits.com/cdn/shop/files/01_1023d79d-f2aa-4693-bcc4-45a55f7e2e46.png?v=1771351702
+    image: boca.png
   - name: "Sir Edmond Gin"
     distillery: "Herman Jansen"
     origin: "Schiedam, Netherlands"
@@ -233,13 +240,14 @@ gins:
     abv: 42
     link: https://theginisin.com/gin-reviews/akori-gin/
     image: akori.png
-  - name: "Sürest Cactus Gin"
-    distillery: "Bernardo's"
-    origin: "Lanzarote, Spain"
-    type: "Flavoured"
-    abv: 39
-    link: https://www.bernardos.org/products/gins
-    image: https://www.bernardos.org/images/products/gins/still/surest-cactus.webp
+  - name: "Cactus Gin"
+    distillery: "Opificio Cattaneo"
+    origin: "Mariano Comense, Italy"
+    type: "Contemporary"
+    abv: 40
+    link: https://opificiocattaneo.com/#cactus
+    image: cactus-gin.png
+    notes: "Lime, fig and chilli."
   - name: "Loop Gin Lime and Ginger"
     distillery: "Loop Mission"
     origin: "Montreal, Canada"
@@ -281,21 +289,21 @@ gins:
     type: "Contemporary"
     abv: 42.3
     link: https://www.glaciergin.is/products/glacier-blue-gin
-    image: https://www.glaciergin.is/cdn/shop/files/glacier-blue-gin-700ml-square.jpg?v=1794260031&width=1400
+    image: glacier-blue.png
   - name: "East Indies Bali Pomelo Pink Gin"
     distillery: "Spice Islands Distilling Co."
     origin: "Bali, Indonesia"
     type: "Flavoured"
     abv: 40
     link: https://eastindiesgin.com/
-    image: https://spiritudrinks.com/cdn/shop/files/IMG_2380.jpg?v=1787204141&width=1445
+    image: east-indies-pomelo-pink.png
   - name: "Hendrick's Sunspell Gin"
     distillery: "Girvan Distillery"
     origin: "Girvan, Scotland"
     type: "Contemporary"
     abv: 43.4
     link: https://www.theginguild.com/ginopedia/gin-brands/hendricks-sunspell-gin/
-    image: https://vpmerchants.com/cdn/shop/files/000393_324113_01.webp?v=1740951751
+    image: hendricks-sunspell.png
   - name: "ETSU Pacific Ocean Water"
     distillery: "Asahikawa Distillery"
     origin: "Hokkaido, Japan"
@@ -323,7 +331,7 @@ gins:
     type: "London Dry"
     abv: 43.1
     link: https://www.diageo.com/en/our-brands/gin/tanqueray
-    image: https://www.thebottleclub.com/cdn/shop/files/tanqueray-export-strength-41-3-london-dry-gin-70-cl-gin-33232233103475.jpg?v=1703659588
+    image: tanqueray-london-dry.png
   - name: "Gordon's London Dry Gin"
     distillery: "Diageo"
     origin: "United Kingdom"
@@ -337,12 +345,12 @@ gins:
     type: "Distilled"
     abv: 43
     link: https://www.psenner.com/it/shop/gin/ag-gin
-    image: https://www.psenner.com/media/styles/produkt_detail_bild/public/productimages/psenner-PSENNER%20GIN%20AG%200%2C7%20L_0.png?itok=VRnWDY4R
+    image: ag-gin.png
   - name: "Gin Botanica Premium Edition"
     distillery: "Aquila Liquori"
     origin: "Kashar, Albania"
     type: "Contemporary"
     abv: 41.3
     link: https://www.balkaniamo.it/prodotto/gin-botanica-premium-edition-413-vol-07l-aquila/
-    image: https://i0.wp.com/www.balkaniamo.it/wp-content/uploads/gin-botanica-premium-edition-413-vol-07l-aquila-hd.jpg
+    image: botanica.png
 ---
