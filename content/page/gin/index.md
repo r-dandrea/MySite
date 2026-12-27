@@ -34,28 +34,28 @@ gins:
     origin: "Galicia, Spain"
     type: "Contemporary"
     abv: 40
-    link: https://www.ginventory.co/en/gins/nordes-atlantic-galician-gin
+    link: https://nordesgin.com/en/discover-nordes-gin/
     image: nordes.png
   - name: "Ungava Canadian Premium Gin"
     distillery: "Domaine Pinnacle"
     origin: "Quebec, Canada"
     type: "Contemporary"
     abv: 43.1
-    link: https://www.ginventory.co/en/gins/ungava-canadian-premium-gin
+    link: https://www.ungavagin.com/
     image: ungava.png
   - name: "Pink 47 London Dry Gin"
     distillery: "Old St. Andrews"
     origin: "United Kingdom"
     type: "London Dry"
     abv: 47
-    link: https://www.ginventory.co/en/gins/pink-47-london-dry-gin
+    link: https://www.thegeneralwine.co.uk/products/pink-47-london-dry-gin
     image: pink-47.png
   - name: "Engine Pure Organic Gin"
     distillery: "Engine"
     origin: "Alta Langa, Italy"
     type: "London Dry"
     abv: 42
-    link: https://www.ginventory.co/en/gins/engine-pure-organic-gin
+    link: https://www.engine.land/engine
     image: engine.png
   - name: "Gin Boccadasse"
     distillery: "Gin Boccadasse"
@@ -81,45 +81,48 @@ gins:
     origin: "London, England"
     type: "Flavoured"
     abv: 40.4
-    link: https://www.ginventory.co/en/gins/sipsmith-lemon-drizzle-gin
+    link: https://sipsmith.com/product/lemon-drizzle-gin-2/
     image: sipsmith-lemon-drizzle.png
   - name: "Hendrick's Gin"
     distillery: "Girvan Distillery"
     origin: "Girvan, Scotland"
     type: "Contemporary"
     abv: 41.4
-    link: https://www.ginventory.co/en/gins/hendricks-gin
+    link: https://global.hendricksgin.com/hendricks-original/
     image: hendricks.png
   - name: "Saigon Baigur Dry Gin"
     distillery: "District 9 Distilling Company"
     origin: "Ho Chi Minh City, Vietnam"
     type: "Contemporary"
     abv: 43
-    link: https://www.ginventory.co/en/gins/saigon-baigur-premium-dry-gin
+    link: https://saigonbaigur.com/
     image: saigon-baigur.png
   - name: "Amalfi Lemon Gin"
   - name: "ADAMUS Organic Dry Gin"
-    origin: "Portugal"
+    distillery: "Destilaria Levira"
+    origin: "Bairrada, Portugal"
     type: "Contemporary"
+    abv: 44.4
+    link: https://www.adamusgin.com/
   - name: "Drumshanbo Gunpowder Irish Gin Bruno Vanzan Special Edition"
     distillery: "The Shed Distillery"
     origin: "Drumshanbo, Ireland"
     type: "Contemporary"
     abv: 43
-    link: https://www.irishtimes.com/business/2025/03/13/shed-distillery-adds-italian-twist-to-new-variety-of-drumshanbo-gunpowder-irish-gin/
+    link: https://www.thesheddistillery.com/our-creations/drumshanbo-gunpowder-irish-gin-italian-fig-laurel-edition/
   - name: "Santa Ana Gin"
     distillery: "Santa Ana"
     origin: "Philippines"
     type: "Contemporary"
     abv: 42.3
-    link: https://www.ginventory.co/en/gins/santa-ana-gin
+    link: https://santaanagin.com/
     image: santa-ana.png
   - name: "No.3 London Dry Gin"
     distillery: "Berry Bros. & Rudd"
     origin: "London, England"
     type: "London Dry"
     abv: 46
-    link: https://www.ginventory.co/en/gins/no-3-number-3
+    link: https://no3gin.com/
     image: no-3.png
   - name: "Kapriol Monte Pelmo Dry Citrus"
     distillery: "Distilleria dell'Alpe"
@@ -133,57 +136,59 @@ gins:
     origin: "London, England"
     type: "London Dry"
     abv: 41.5
-    link: https://www.ginventory.co/en/gins/mombasa-club-gin
+    link: https://www.theginguild.com/ginopedia/gin-brands/mombasa-club-dry-gin/
     image: mombasa-club.png
   - name: "Gold 999.9"
     distillery: "Paul Devoille"
     origin: "Fougerolles, France"
     type: "Distilled"
     abv: 40
-    link: https://www.ginventory.co/en/gins/gold-999-9
+    link: https://gingold999.com/en/gin-gold-999-9/
     image: gold-999-9.png
   - name: "Holywatergin"
     distillery: "Holywatergin"
     origin: "Milan, Italy"
     type: "Contemporary"
     abv: 42.5
-    link: https://www.enotecapirovano.com/en/gin/6648-gin-50-cl-holywatergin.html
+    link: https://www.holywatergin.com/en/prodotto/gin/
   - name: "Whitley Neill Rhubarb & Ginger Gin"
     distillery: "The Sovereign Distillery"
     origin: "England"
     type: "Flavoured"
     abv: 43
-    link: https://www.ginventory.co/en/gins/whitley-neill-rhubarb-ginger-gin
+    link: https://whitleyneill.com/gin/
     image: whitley-neill-rhubarb-ginger.png
   - name: "Gin Mare Capri Mediterranean Gin"
     distillery: "Global Premium Brands"
     origin: "Spain"
     type: "Contemporary"
     abv: 42.7
-    link: https://www.ginventory.co/en/gins/gin-mare-capri-10th-anniversary-limited-edition
+    link: https://www.ginmare.com/product/
     image: gin-mare-capri.png
   - name: "Tanqueray No. Ten"
     distillery: "Cameronbridge Distillery"
     origin: "Cameronbridge, Scotland"
     type: "Distilled"
     abv: 47.3
-    link: https://www.ginventory.co/en/gins/tanqueray-no-ten
+    link: https://www.diageo.com/en/our-brands/gin/tanqueray
   - name: "Tarantola Gin"
     distillery: "Amaro Salento"
     origin: "Salento, Italy"
     type: "Contemporary"
+    abv: 41.5
     link: https://www.amarosalento.it/tarantola-gin-sapore-pizzicato/
   - name: "BOCA Handcrafted Blue Gin"
     distillery: "Boca Spirits"
     origin: "Piedmont, Italy"
     type: "Contemporary"
-    link: https://bocaspirits.com/en
+    abv: 40
+    link: https://bocaspirits.com/collections/i-nostri-prodotti/products/boca-confezione-normale
   - name: "Sir Edmond Gin"
     distillery: "Herman Jansen"
     origin: "Schiedam, Netherlands"
     type: "Flavoured"
     abv: 40
-    link: https://www.ginventory.co/en/gins/sir-edmond-gin
+    link: https://www.siredmondgin.com/
     image: sir-edmond.png
   - name: "Glacier Gin"
     distillery: "Glacier Spirits"
@@ -196,26 +201,27 @@ gins:
     distillery: "Sipsmith"
     origin: "London, England"
     type: "Flavoured"
-    link: https://sipsmith.com/
+    link: https://sipsmith.com/product/zesty-orange-gin/
     image: sipsmith-zesty-orange.png
   - name: "RIVO Foraged Gin"
     distillery: "RIVO"
     origin: "Lake Como, Italy"
     type: "Distilled"
     abv: 43
-    link: https://www.ginventory.co/en/gins/rivo-foraged-gin
     image: rivo.png
   - name: "Republic of Fremantle Aromatic Gin"
     distillery: "Republic of Fremantle"
     origin: "Fremantle, Australia"
     type: "Contemporary"
     abv: 42
-    link: https://www.liquorbarons.com.au/catalogue/republic-of-fremantle-aromatic-gin/
+    link: https://republicoffremantle.com/products/aromatic-gin
     image: republic-of-fremantle-aromatic.png
   - name: "Akori Gin"
     distillery: "Destilerías Campeny"
     origin: "Barcelona, Spain"
     type: "Contemporary"
+    abv: 42
+    link: https://theginisin.com/gin-reviews/akori-gin/
     image: akori.png
   - name: "Sürest Cactus Gin"
     distillery: "Bernardo's"
@@ -224,86 +230,91 @@ gins:
     abv: 39
     link: https://www.bernardos.org/products/gins
   - name: "Loop Gin Lime and Ginger"
-    distillery: "Loop"
+    distillery: "Loop Mission"
+    origin: "Montreal, Canada"
     type: "Flavoured"
+    abv: 40.3
+    link: https://www.vinsdandurand.com/en/spirits-brands/loop-mission
     image: loop-lime-ginger.png
   - name: "Aviation American Gin"
     distillery: "Aviation"
     origin: "Portland, United States"
     type: "Contemporary"
-    link: https://aviationgin.com/
+    abv: 42
+    link: https://www.aviationgin.com/
     image: aviation.png
   - name: "Drumshanbo Gunpowder Irish Gin"
     distillery: "The Shed Distillery"
     origin: "Drumshanbo, Ireland"
     type: "Contemporary"
     abv: 43
-    link: https://www.ginventory.co/en/gins/drumshanbo-gunpowder-irish-gin
+    link: https://www.thesheddistillery.com/
     image: drumshanbo-gunpowder.png
   - name: "Portofino Dry Gin"
     distillery: "Pudel"
     origin: "Portofino, Italy"
     type: "Contemporary"
     abv: 43
-    link: https://www.ginventory.co/en/gins/portofino-dry-gin
+    link: https://www.portofinogin.com/
     image: portofino.png
   - name: "Cubical Ultra Premium London Dry Gin"
     distillery: "Langley Distillery"
     origin: "England"
     type: "London Dry"
     abv: 45
-    link: https://www.ginventory.co/en/gins/cubical-ultra-premium-london-dry-gin-also-known-as-botanic-ultra-premium-london-dry-gin
+    link: https://www.williams-humbert.com/en/product/cubical-ultra-premium/
     image: cubical.png
   - name: "Glacier Blue Gin"
     distillery: "Glacier Spirits"
     origin: "Reykjavik, Iceland"
     type: "Contemporary"
     abv: 42.3
-    link: https://glacierspirits.myshopify.com/products/glacier-blue-gin
+    link: https://www.glaciergin.is/products/glacier-blue-gin
   - name: "East Indies Bali Pomelo Pink Gin"
     distillery: "Spice Islands Distilling Co."
     origin: "Bali, Indonesia"
     type: "Flavoured"
     abv: 40
-    link: https://www.ginventory.co/en/gins/east-indies-bali-pomelo-pink-gin
+    link: https://eastindiesgin.com/
   - name: "Hendrick's Sunspell Gin"
     distillery: "Girvan Distillery"
     origin: "Girvan, Scotland"
     type: "Contemporary"
-    link: https://www.hendricksgin.com/
+    abv: 43.4
+    link: https://www.theginguild.com/ginopedia/gin-brands/hendricks-sunspell-gin/
   - name: "ETSU Pacific Ocean Water"
     distillery: "Asahikawa Distillery"
     origin: "Hokkaido, Japan"
     type: "Contemporary"
-    abv: 45
-    link: https://www.ginventory.co/en/gins/etsu-pacific-ocean-water-gin
+    abv: 43
+    link: https://www.bbcspirits.com/gb/gin/654-etsu-pacific-ocean-water.html
     image: etsu-pacific-ocean-water.png
   - name: "Sông Cái Dry Gin"
     distillery: "Sông Cái Distillery"
     origin: "Vietnam"
     type: "Contemporary"
     abv: 45
-    link: https://www.ginventory.co/en/gins/song-cai-viet-nam-dry-gin
+    link: https://www.songcaidistillery.com/song-cai-viet-nam-dry-gin
     image: song-cai.png
   - name: "Ukiyo Japanese Blossom Gin"
     distillery: "Ukiyo Spirits"
     origin: "Japan"
     type: "Contemporary"
     abv: 40
-    link: https://www.ginventory.co/en/gins/ukiyo-japanese-blossom-gin
+    link: https://ukiyospirits.com/products/ukiyo-blossom-gin
     image: ukiyo-blossom.png
   - name: "Tanqueray London Dry Gin"
     distillery: "Cameronbridge Distillery"
     origin: "Cameronbridge, Scotland"
     type: "London Dry"
     abv: 43.1
-    link: https://www.ginventory.co/en/gins/tanqueray-dry-gin
+    link: https://www.diageo.com/en/our-brands/gin/tanqueray
   - name: "Gordon's London Dry Gin"
     distillery: "Diageo"
     origin: "United Kingdom"
     type: "London Dry"
     abv: 37.5
-    link: https://www.ginventory.co/en/gins/gordons-london-dry-gin
+    link: https://www.diageo.com/en/our-brands/gin/gordons
     image: gordons.png
   - name: "Ag Gin"
     distillery: "L. Psenner"
