@@ -14,7 +14,7 @@
             {{- /* No colours at all: the corner is transparent. */ -}}
             {{- with ($small.Crop (printf "%dx%d %s png" (math.Max 3 (div $w 20) | int) (math.Max 3 (div $h 40) | int) .)).Colors -}}
                 {{- $white = true -}}
-                {{- range . -}}{{- if lt .Luminance 0.94 -}}{{- $clean = false -}}{{- end -}}{{- end -}}
+                {{- range . -}}{{- if lt .Luminance 0.975 -}}{{- $clean = false -}}{{- end -}}{{- end -}}
             {{- end -}}
         {{- end -}}
         {{- if $clean -}}
@@ -35,7 +35,7 @@
                     {{- if $open -}}
                         {{- $part := $bar.Crop (cond $upright (printf "1x%d %s png" $n $side) (printf "%dx1 %s png" $n $side)) -}}
                         {{- $line := index ($part.Crop (printf "1x1 %s png" $back)).Colors 0 -}}
-                        {{- if lt (math.Abs (sub $line.Luminance $empty)) (cond $white 0.012 0.008) -}}{{- $margin = $n -}}{{- else -}}{{- $open = false -}}{{- end -}}
+                        {{- if lt (math.Abs (sub $line.Luminance $empty)) (cond $white 0.02 0.008) -}}{{- $margin = $n -}}{{- else -}}{{- $open = false -}}{{- end -}}
                     {{- end -}}
                 {{- end -}}
                 {{- $margins = merge $margins (dict $side (int (mul $margin (div (float (cond $upright $photo.Height $photo.Width)) $length)))) -}}
