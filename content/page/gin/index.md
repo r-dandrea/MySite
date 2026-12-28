@@ -46,7 +46,6 @@ gins:
     abv: 43.1
     link: https://www.ungavagin.com/
     image: ungava.png
-    photo: https://www.ungavagin.com/wp-content/uploads/Ungava-Gin-750ml-EN-compress.png
   - name: "Pink 47 London Dry Gin"
     distillery: "Old St. Andrews"
     origin: "United Kingdom"
@@ -82,7 +81,6 @@ gins:
     abv: 45
     link: https://xibalgin.com/xibal-gin/
     image: xibal.png
-    photo: https://xibalgin.com/wp-content/uploads/2024/02/XibalBotella_Gin-321x1024.png
   - name: "Sipsmith Lemon Drizzle Gin"
     distillery: "Sipsmith"
     origin: "London, England"
@@ -133,7 +131,6 @@ gins:
     abv: 42.3
     link: https://santaanagin.com/
     image: santa-ana.png
-    photo: https://cdn.shopify.com/s/files/1/0468/8730/5378/files/santa-ana-4809015157534-39200697975036.jpg?v=1683021501
   - name: "No.3 London Dry Gin"
     distillery: "Berry Bros. & Rudd"
     origin: "London, England"
@@ -148,7 +145,6 @@ gins:
     abv: 41.7
     link: https://distilleriadellalpe.it/kapriol-gin/
     image: kapriol-monte-pelmo.png
-    photo: https://bottegaalcolica.com/13712-product_main_2x/kapriol-monte-pelmo-gin.jpg
   - name: "Mombasa Club Gin"
     distillery: "Thames Distillers"
     origin: "London, England"
@@ -225,7 +221,6 @@ gins:
     type: "Flavoured"
     link: https://sipsmith.com/product/zesty-orange-gin/
     image: sipsmith-zesty-orange.png
-    photo: https://sipsmith.com/wp-content/uploads/2020/07/zesty-orange-gin-1.png
   - name: "RIVO Foraged Gin"
     distillery: "RIVO"
     origin: "Lake Como, Italy"
@@ -233,7 +228,6 @@ gins:
     abv: 43
     link: https://www.magispirits.com/it/home/
     image: rivo.png
-    photo: https://cdn.shopify.com/s/files/1/0538/2268/5356/files/Gin-Rivo-50cl-Bottle-of-Italy-min.jpg?v=1691131378
   - name: "Republic of Fremantle Aromatic Gin"
     distillery: "Republic of Fremantle"
     origin: "Fremantle, Australia"
@@ -241,7 +235,6 @@ gins:
     abv: 42
     link: https://republicoffremantle.com/products/aromatic-gin
     image: republic-of-fremantle-aromatic.png
-    photo: https://cdn.shopify.com/s/files/1/0047/8409/5320/products/OBC-Spirits-Republic-of-Freo-Aromatic-Gin.jpg?v=1655362295
   - name: "Akori Gin"
     distillery: "Destilerías Campeny"
     origin: "Barcelona, Spain"
@@ -327,7 +320,6 @@ gins:
     abv: 45
     link: https://www.songcaidistillery.com/song-cai-viet-nam-dry-gin
     image: song-cai.png
-    photo: https://cdn.shopify.com/s/files/1/0808/6326/5050/files/Song-Cai-Viet-Nam-Dry-Gin-shadow.png?v=1757010940
   - name: "Ukiyo Japanese Blossom Gin"
     distillery: "Ukiyo Spirits"
     origin: "Japan"
