@@ -76,7 +76,7 @@
             <div class="bottle">
                 <div class="stand">
                     {{- with partial "gin/photo.html" (dict "page" $ "gin" $gin) }}
-                    <img src="{{ .image.RelPermalink }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="Bottle of {{ $gin.name }}" style="--scale: {{ .scale }}"{{ if .blend }} class="blend"{{ end }}{{ if gt $i 7 }} loading="lazy"{{ end }} decoding="async">
+                    <img src="{{ .image.RelPermalink }}" srcset="{{ .srcset }}" sizes="(min-width: 40rem) {{ printf "%.2f" (mul .shape 16) }}rem, {{ printf "%.2f" (mul .shape 9) }}rem" data-large="{{ printf "%.2f" (mul .shape 27) }}rem" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="Bottle of {{ $gin.name }}" style="--scale: {{ .scale }}"{{ if .blend }} class="blend"{{ end }}{{ if gt $i 7 }} loading="lazy"{{ end }} decoding="async">
                     {{- else }}
                     {{- partial "gin/bottle.html" (dict "gin" $gin "index" $i) }}
                     {{- end }}

@@ -18,7 +18,11 @@ const gins = [...document.querySelectorAll('.gin')].map((tile) => ({
     region: tile.dataset.region,
     nameWords: words(tile.dataset.name),
     allWords: words(tile.dataset.search),
+    photo: tile.querySelector('.stand img'),
 }));
+
+/* The page asks for photos as big as they look in the rows; the larger layouts need larger ones. */
+for (const { photo } of gins) if (photo) photo.dataset.small = photo.sizes;
 
 /* Places and types can be suggested too: "itali" leads to "Italy". */
 const terms = [...new Set([...document.querySelectorAll('.wall [data-terms]')]
@@ -136,6 +140,7 @@ function setView(view) {
     const current = gins.find(({ tile }) => !tile.hidden && tile.getBoundingClientRect().bottom > edge + 40);
     const scrolled = current && current.tile.getBoundingClientRect().top < edge;
     root.dataset.view = view;
+    for (const { photo } of gins) if (photo) photo.sizes = view === 'single' ? photo.dataset.large : photo.dataset.small;
     for (const button of viewButtons) button.setAttribute('aria-pressed', button.dataset.view === view);
     if (scrolled) window.scrollBy(0, current.tile.getBoundingClientRect().top - tools.getBoundingClientRect().bottom);
 }
@@ -154,6 +159,7 @@ $('.wall').addEventListener('click', (event) => {
     if (!open) return;
     const copy = open.closest('.gin').cloneNode(true);
     copy.querySelector('.open').remove();
+    for (const photo of copy.querySelectorAll('img')) photo.sizes = photo.dataset.large;
     sheet.querySelector('[data-content]').replaceChildren(copy);
     sheet.showModal();
     sheet.scrollTop = 0;

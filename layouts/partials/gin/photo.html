@@ -1,45 +1,77 @@
-{{- /* Finds the photo of a gin: a file next to index.md, or an https address downloaded while the site is built.
+{{- /* Finds the photo of a gin and prepares it in a few sizes. In order:
+         photo: an https address, downloaded while the site is built and used only if it is a clean bottle shot
+         image: a file next to index.md (an https address works here too)
        Returns a dict, or false when a bottle should be drawn instead. */ -}}
 {{- $gin := .gin -}}
-{{- $photo := false -}}
-{{- $remote := false -}}
-{{- with $gin.image -}}
-    {{- if hasPrefix . "http" -}}
-        {{- $remote = true -}}
-        {{- /* A photo that went missing online must never stop the site from being published. */ -}}
-        {{- with try (resources.GetRemote .) -}}
-            {{- with .Err -}}
-                {{- warnf "gin: the photo of %q could not be downloaded: %s" $gin.name (truncate 160 (string .)) -}}
-            {{- else with .Value -}}
-                {{- if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") -}}
-                    {{- $photo = . -}}
+{{- $found := false -}}   {{- /* the picture */ -}}
+{{- $cut := false -}}     {{- /* where the bottle is in a downloaded picture */ -}}
+{{- $blend := false -}}
+{{- $loose := false -}}   {{- /* downloaded, with unknown margins */ -}}
+
+{{- range $address := slice $gin.photo $gin.image -}}
+    {{- if and $address (not $found) -}}
+        {{- if hasPrefix $address "http" -}}
+            {{- /* A photo that went missing online must never stop the site from being published. */ -}}
+            {{- with try (resources.GetRemote $address) -}}
+                {{- with .Err -}}
+                    {{- warnf "gin: the photo of %q could not be downloaded: %s" $gin.name (truncate 160 (string .)) -}}
+                {{- else with .Value -}}
+                    {{- if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") -}}
+                        {{- $edges := partial "gin/edges.html" . -}}
+                        {{- if $edges -}}
+                            {{- $found = . -}}
+                            {{- $cut = $edges -}}
+                            {{- $blend = $edges.white -}}
+                        {{- else if hasPrefix (string (default "" $gin.image)) "http" -}}
+                            {{- $found = . -}}
+                            {{- $blend = true -}}
+                            {{- $loose = true -}}
+                        {{- else -}}
+                            {{- warnf "gin: the photo of %q is not on a plain white or transparent background, using %q" $gin.name $gin.image -}}
+                        {{- end -}}
+                    {{- else -}}
+                        {{- warnf "gin: %s is not a photo (%s)" $address .MediaType.Type -}}
+                    {{- end -}}
                 {{- else -}}
-                    {{- warnf "gin: %s is not a photo (%s)" $gin.image .MediaType.Type -}}
+                    {{- warnf "gin: the photo of %q is no longer at %s" $gin.name $address -}}
                 {{- end -}}
-            {{- else -}}
-                {{- warnf "gin: the photo of %q is no longer at %s" $gin.name $gin.image -}}
             {{- end -}}
-        {{- end -}}
-    {{- else -}}
-        {{- $photo = $.page.Resources.Get . -}}
-        {{- if not $photo -}}
-            {{- errorf "gin: photo %q for %q not found in content/page/gin/" . $gin.name -}}
+        {{- else -}}
+            {{- $found = $.page.Resources.Get $address -}}
+            {{- if not $found -}}
+                {{- errorf "gin: photo %q for %q not found in content/page/gin/" $address $gin.name -}}
+            {{- else -}}
+                {{- $blend = eq $found.MediaType.SubType "jpeg" -}}
+            {{- end -}}
         {{- end -}}
     {{- end -}}
 {{- end -}}
+
 {{- $result := false -}}
-{{- if $photo -}}
+{{- if $found -}}
     {{- /* AutoOrient: phone photos store their rotation in EXIF */ -}}
-    {{- with try (($photo | images.Filter images.AutoOrient).Fit "1200x1200 webp q88") -}}
+    {{- $steps := slice images.AutoOrient -}}
+    {{- $width := $found.Width -}}
+    {{- $height := $found.Height -}}
+    {{- with $cut -}}
+        {{- $steps = $steps | append (images.Process (printf "crop %dx%d bottomright" (sub $width .left) (sub $height .top))) -}}
+        {{- $width = sub $width .left .right -}}
+        {{- $height = sub $height .top .bottom -}}
+        {{- $steps = $steps | append (images.Process (printf "crop %dx%d topleft" $width $height)) -}}
+    {{- end -}}
+    {{- /* Each screen gets a size close to the one it shows: a photo shrunk by the browser looks soft. */ -}}
+    {{- with try (partial "gin/sizes.html" (dict "photo" $found "steps" $steps "height" $height)) -}}
         {{- with .Err -}}
             {{- warnf "gin: the photo of %q could not be read: %s" $gin.name (truncate 160 (string .)) -}}
         {{- else with .Value -}}
-            {{- /* Slim bottles stand taller than squat ones of the same volume. Downloaded photos have margins: leave them. */ -}}
-            {{- $scale := 1.0 -}}
-            {{- if not $remote -}}
-                {{- $scale = math.Pow (div 0.3 (div (float .Width) .Height)) 0.36 | math.Min 1 | math.Max 0.66 -}}
-            {{- end -}}
-            {{- $result = dict "image" . "scale" $scale "blend" (or $remote (eq $photo.MediaType.SubType "jpeg")) -}}
+            {{- $large := index . (sub (len .) 1) -}}
+            {{- $aspect := div (float $large.Width) $large.Height -}}
+            {{- /* Slim bottles stand taller than squat ones of the same volume. */ -}}
+            {{- $scale := math.Pow (div 0.3 $aspect) 0.36 | math.Min 1 | math.Max 0.66 -}}
+            {{- if $loose -}}{{- $scale = 1.0 -}}{{- end -}}
+            {{- $srcset := slice -}}
+            {{- range . -}}{{- $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) -}}{{- end -}}
+            {{- $result = dict "image" $large "srcset" (delimit $srcset ", ") "shape" (mul $scale $aspect) "scale" $scale "blend" $blend -}}
         {{- end -}}
     {{- end -}}
 {{- end -}}

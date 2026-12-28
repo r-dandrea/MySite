@@ -1,0 +1,47 @@
+{{- /* Finds the bottle in a downloaded photo, so that it stands on the shelf and not above it.
+       Takes a photo; returns the empty margins in pixels and whether the background is white,
+       or false when the background is neither white nor transparent. */ -}}
+{{- $photo := . -}}
+{{- $result := false -}}
+{{- with try ($photo.Fit "240x240 png") -}}
+    {{- with .Value -}}
+        {{- $w := .Width -}}
+        {{- $h := .Height -}}
+        {{- $clean := true -}}
+        {{- $white := false -}}
+        {{- $small := . -}}
+        {{- range slice "topleft" "topright" -}}
+            {{- /* No colours at all: the corner is transparent. */ -}}
+            {{- with ($small.Crop (printf "%dx%d %s png" (math.Max 3 (div $w 20) | int) (math.Max 3 (div $h 40) | int) .)).Colors -}}
+                {{- $white = true -}}
+                {{- range . -}}{{- if lt .Luminance 0.94 -}}{{- $clean = false -}}{{- end -}}{{- end -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if $clean -}}
+            {{- /* Squeeze the photo to a single column, then to a single row: each pixel is the average of a whole
+                   line, so even a small pale cork shows. Transparent parts are painted in a colour no bottle has. */ -}}
+            {{- $solid := $photo.Fit "240x240 jpg q95 #ff00ff" -}}
+            {{- $bars := dict "top" ($solid.Resize (printf "1x%d box png" $h)) "left" ($solid.Resize (printf "%dx1 box png" $w)) -}}
+            {{- $empty := cond $white 1.0 0.2848 -}}
+            {{- $margins := dict -}}
+            {{- range $side := slice "top" "bottom" "left" "right" -}}
+                {{- $upright := in (slice "top" "bottom") $side -}}
+                {{- $bar := index $bars (cond $upright "top" "left") -}}
+                {{- $length := cond $upright $h $w -}}
+                {{- $back := index (dict "top" "bottom" "bottom" "top" "left" "right" "right" "left") $side -}}
+                {{- $margin := 0 -}}
+                {{- $open := true -}}
+                {{- range $n := seq 1 (div $length 2) -}}
+                    {{- if $open -}}
+                        {{- $part := $bar.Crop (cond $upright (printf "1x%d %s png" $n $side) (printf "%dx1 %s png" $n $side)) -}}
+                        {{- $line := index ($part.Crop (printf "1x1 %s png" $back)).Colors 0 -}}
+                        {{- if lt (math.Abs (sub $line.Luminance $empty)) (cond $white 0.012 0.008) -}}{{- $margin = $n -}}{{- else -}}{{- $open = false -}}{{- end -}}
+                    {{- end -}}
+                {{- end -}}
+                {{- $margins = merge $margins (dict $side (int (mul $margin (div (float (cond $upright $photo.Height $photo.Width)) $length)))) -}}
+            {{- end -}}
+            {{- $result = merge $margins (dict "white" $white) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}

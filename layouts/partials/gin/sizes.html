@@ -1,0 +1,16 @@
+{{- /* The same photo at up to four heights, never larger than the original. */ -}}
+{{- $photo := .photo -}}
+{{- $steps := .steps -}}
+{{- $height := .height -}}
+{{- $sizes := slice -}}
+{{- $done := false -}}
+{{- range slice 320 560 960 1600 -}}
+    {{- if not $done -}}
+        {{- $target := . -}}
+        {{- if ge (mul . 1.25) $height -}}{{- $target = $height -}}{{- $done = true -}}{{- end -}}
+        {{- $filters := $steps | append (images.Process (printf "fit %dx%d webp q90 lanczos" (int (mul 2 $target)) (int $target))) -}}
+        {{- if lt $target (mul $height 0.7) -}}{{- $filters = $filters | append (images.UnsharpMask 0.6 0.4 0) -}}{{- end -}}
+        {{- $sizes = $sizes | append ($photo | images.Filter $filters) -}}
+    {{- end -}}
+{{- end -}}
+{{- return $sizes -}}
